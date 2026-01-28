@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚨 DMV Road Conditions - Ice & Snow Alerts</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🚨 DMV Road Conditions</h1>
+            <p class="subtitle">Real-time ice and snow road reports for MD/DC/VA</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Quick Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3 id="active-alerts">0</h3>
+                <p>Active Alerts</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-snowflake"></i>
+                <h3 id="icy-roads">0</h3>
+                <p>Icy Roads</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-road"></i>
+                <h3 id="snow-routes">0</h3>
+                <p>Snow Routes</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <h3 id="last-update">--:--</h3>
+                <p>Last Update</p>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <select id="location-filter">
+                <option value="all">All Areas</option>
+                <option value="md">Maryland</option>
+                <option value="dc">Washington DC</option>
+                <option value="va">Virginia</option>
+            </select>
+            <select id="severity-filter">
+                <option value="all">All Severities</option>
+                <option value="high">High Risk</option>
+                <option value="medium">Medium Risk</option>
+                <option value="low">Low Risk</option>
+            </select>
+            <button id="refresh-btn" class="refresh-btn">
+                <i class="fas fa-sync-alt"></i> Refresh Data
+            </button>
+        </div>
+
+        <!-- Map Container -->
+        <div class="map-container">
+            <div id="map-placeholder">
+                <i class="fas fa-map-marked-alt"></i>
+                <p>Interactive map loading...</p>
+                <small>Real-time road conditions will appear here</small>
+            </div>
+        </div>
+
+        <!-- Reports List -->
+        <div class="reports-section">
+            <h2>Recent Reports</h2>
+            <div id="loading" class="loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading road condition reports...</p>
+            </div>
+            <div id="reports-list" class="reports-list"></div>
+        </div>
+
+        <!-- Report Form -->
+        <div class="report-form-section">
+            <h2>Submit a Report</h2>
+            <form id="report-form">
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="Street name, city, or intersection" required>
+                </div>
+                <div class="form-group">
+                    <label for="condition">Road Condition</label>
+                    <select id="condition" required>
+                        <option value="">Select condition</option>
+                        <option value="icy">Icy Roads</option>
+                        <option value="snow">Snow Covered</option>
+                        <option value="slush">Slush/Wet</option>
+                        <option value="plowed">Recently Plowed</option>
+                        <option value="treated">Salt/Sand Applied</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="severity">Severity</label>
+                    <select id="severity" required>
+                        <option value="">Select severity</option>
+                        <option value="high">High - Dangerous/Impassable</option>
+                        <option value="medium">Medium - Use Caution</option>
+                        <option value="low">Low - Minor Impact</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="description">Additional Details</label>
+                    <textarea id="description" placeholder="Additional information about road conditions..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Submit Report
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DMV Road Conditions. Data sourced from multiple agencies and citizen reports.</p>
+            <p>🚨 Always use your best judgment when driving in winter conditions.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
